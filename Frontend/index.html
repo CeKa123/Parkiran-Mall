@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistem Parkir Mall Otomatis</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>🅿️ Sistem Parkir Mall Otomatis</h1>
+
+    <!-- Status kendaraan -->
+    <div class="status-counters">
+      <div class="status-card motor">
+        <h2>Motor Terparkir</h2>
+        <span id="motor-count">0</span> / 8000
+      </div>
+      <div class="status-card mobil">
+        <h2>Mobil Terparkir</h2>
+        <span id="mobil-count">0</span> / 2000
+      </div>
+    </div>
+
+    <!-- Tombol masuk -->
+    <div class="actions">
+      <h3>Masuk Parkir</h3>
+      <button class="btn btn-motor" onclick="generateBarcode('motor')">Motor Masuk</button>
+      <button class="btn btn-mobil" onclick="generateBarcode('mobil')">Mobil Masuk</button>
+    </div>
+
+    <!-- Tampilan barcode tiket -->
+    <div id="barcode-display" class="barcode-display" style="display:none;">
+      <h3>Karcis Parkir</h3>
+      <p><strong>Jenis:</strong> <span id="vehicle-type"></span></p>
+      <p><strong>Waktu Masuk:</strong> <span id="entry-time"></span></p>
+      <canvas id="barcode"></canvas>
+      <p><small>Simpan barcode ini untuk keluar.</small></p>
+      <button class="btn btn-close" onclick="closeBarcode()">Tutup</button>
+    </div>
+
+    <!-- Bagian keluar -->
+    <div class="actions">
+      <h3>Keluar Parkir (Scan Barcode)</h3>
+      <input type="text" id="barcode-input" placeholder="Masukkan kode barcode..." />
+      <button class="btn btn-scan" onclick="scanExit()">Scan Keluar</button>
+    </div>
+
+    <!-- Histori tiket -->
+    <div class="history-container">
+      <h3>📜 Histori Tiket</h3>
+      <table id="history-table">
+        <thead>
+          <tr>
+            <th>ID Tiket</th>
+            <th>Jenis</th>
+            <th>Waktu Masuk</th>
+            <th>Waktu Keluar</th>
+            <th>Durasi</th>
+            <th>Harga (Rp)</th>
+          </tr>
+        </thead>
+        <tbody id="history-body"></tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <!-- Library barcode -->
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
